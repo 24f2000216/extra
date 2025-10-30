@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Quick sanity check
+        run: |
+          echo "Running quick CI checks..."
+          # basic checks that are safe for any repo:
+          echo "Current dir:"
+          ls -la
+          echo "All good!"
